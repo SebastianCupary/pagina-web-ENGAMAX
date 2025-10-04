@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="/output.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+        <div id="mobile-menu"
+            class="fixed right-0 mt-[3rem] pt-2 w-3/5 h-auto justify-end  hidden text-white bg-azulOscuro z-50">
+            <a href="/perfilUsuario">
+                <div class="container mx-auto h-auto w-[140px] flex flex-col items-center">
+                    <img class="bg-white w-[6rem] h-[6rem] rounded-[10rem]"
+                        src="https://cdn-icons-png.flaticon.com/512/1198/1198293.png" alt="">
+                    <p class="text-center">Nombre personal</p>
+                </div>
+            </a>
+            <a href="/" class="block text-xl px-2 py-2 text-center">Inicio</a>
+            <a href="/almacenes" class="block text-xl px-2 py-2 text-center">Almacenes</a>
+            <a href="/registrarAnimal" class="block text-xl px-2 py-2 text-center">Registrar animal</a>
+        </div>
+        <main class=" mt-10 p-1 container mx-auto flex flex-col justify-start items-center text-white sm:mt-[4rem]">
+            <h1 class="text-white rounded-[0.7rem] p-1 px-3 text-[2.7rem] m-5 bg-azulOscuro">Usuarios</h1>
+            <table class="overflow-x-scroll items-center text-center">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido Paterno</th>
+                        <th>Apellido Materno</th>
+                        <th>C.I.</th>
+                        <th>Nro. celular</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>noel</td>
+                        <td>Ribera</td>
+                        <td>Roca</td>
+                        <td>12345678</td>
+                        <td>85558885</td>
+                        <td>Administrador</td>
+                        <td>
+                            <a href="/editarUsuario" class="btnUsuarios bg-azulOscuro text-white">Editar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+        <%- include('partials/footer') %>
+</body>
+
+</html>

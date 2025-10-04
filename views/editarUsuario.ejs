@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="/output.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class=" mt-10 p-1 container mx-auto flex flex-col justify-start items-center text-white sm:mt-[4rem]">
+            <h1 class="text-[2.7rem] bg-azulOscuro m-5 p-2 px-5 rounded-[10px]">Datos del usuario</h1>
+            <img class="w-3/4 sm:w-100 h-[10rem] my-3 mt-6 mb-[2rem] shadow-xl/20 rounded-[10px]"
+                src="assets/Rancher-rafiki.svg">
+            <form class="formRegistrarAnimal grid grid-cols-6 gap-1 md:gap-3 p-4" action="">
+                <div class="col-span-2">
+                    <label for="nombreUsuario">Nombre del usuario</label>
+                    <input type="text" name="nombreUsuario" id="nombreUsuario" class="w-full">
+                </div>
+                <div class="col-span-2">
+                    <label for="apellidoPaterno">Apellido paterno</label>
+                    <input type="text" name="apellidoPaterno" id="apellidoPaterno" class="w-full">
+                </div>
+                <div class="col-span-2">
+                    <label for="apellidoMaterno">Apellido materno</label>
+                    <input type="text" name="apellidoMaterno" id="apellidoMaterno" class="w-full">
+                </div>
+                <div class="col-span-2">
+                    <label for="ci">C.I.</label>
+                    <input type="text" name="ci" id="ci" class="w-full">
+                </div>
+                <div class="col-span-2">
+                    <label for="celular">Nro. celular</label>
+                    <input type="text" name="celular" id="celular" class="w-full">
+                </div>
+                <div class="col-span-2">
+                    <label for="rol">Rol</label>
+                    <select name="rol" id="rol" class="w-full text-[1.2rem] p-[0.15rem]">
+                        <option value="">Seleccione un rol</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Usuario">Usuario</option>
+                    </select>
+                </div>
+            </form>
+
+        </main>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>

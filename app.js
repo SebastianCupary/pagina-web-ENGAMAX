@@ -10,6 +10,9 @@ app.set("view engine", "ejs");
 
 app.set("views",path.join(__dirname,"views"));
 
+//const administradorRoutes = require("./routes/administrador.js");
+
+
 
 // Middleware para servir archivos estáticos (CSS, JS, imágenes, etc.)
 // Cambia 'styles' por la carpeta que contiene tus archivos estáticos
@@ -19,11 +22,55 @@ app.use(express.static(path.join(__dirname, "styles")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+//app.use("/", administradorRoutes);
 
 
 
+app.get("/login",(req,res)=>{
+    try{
+        res.render("login");
+    }catch{
+        console.error("Error al renderizar la vista:", error);
+        res.status(500).send("Error interno del servidor");
+    }
+})
 
-///import ventaGanadoRoutes from "./routes/ventaGanado.js";
+app.get("/detallesProducto",(req,res)=>{
+    try{
+        res.render("detallesProducto");
+    }catch{
+        console.error("Error al renderizar la vista:", error);
+        res.status(500).send("Error interno del servidor");
+    }
+})
+
+app.get("/ganadoSinModificar",(req,res)=>{
+    try{
+        res.render("ganadoSinModificar");
+    }catch{
+        console.error("Error al renderizar la vista:", error);
+        res.status(500).send("Error interno del servidor");
+    }
+})
+
+
+app.get("/modificacion",(req,res)=>{
+    try{
+        res.render("modificacion");
+    }catch(error){
+        console.error("Error al renderizar la vista:", error);
+        res.status(500).send("Error interno del servidor");
+    }
+});
+
+app.get("/agregarGanado",(req,res)=>{
+    try{
+        res.render("agregarGanado");
+    }catch(error){
+        console.error("Error al renderizar la vista:", error);
+        res.status(500).send("Error interno del servidor");
+    }
+})
 
 app.get("/ganado", (req, res) => {
     try {
@@ -33,6 +80,18 @@ app.get("/ganado", (req, res) => {
         res.status(500).send("Error interno del servidor");
     } 
 });
+
+app.get('/roles',(req,res)=>
+    {res.render('roles')    
+    });
+
+app.get('/usuarios',(req,res)=>
+    {res.render('usuarios')
+    });
+
+    app.get('/editarUsuario',(req,res)=>
+    {res.render('editarUsuario')
+    });
 
 app.get("/", (req, res) => {
     try {

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="/output.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+        <div id="mobile-menu"
+            class="fixed right-0 mt-[3rem] pt-2 w-3/5 h-auto justify-end  hidden text-white bg-azulOscuro z-50">
+            <a href="/perfilUsuario">
+                <div class="container mx-auto h-auto w-[140px] flex flex-col items-center">
+                    <img class="bg-white w-[6rem] h-[6rem] rounded-[10rem]"
+                        src="https://cdn-icons-png.flaticon.com/512/1198/1198293.png" alt="">
+                    <p class="text-center">Nombre personal</p>
+                </div>
+            </a>
+            <a href="/" class="block text-xl px-2 py-2 text-center">Inicio</a>
+            <a href="/almacenes" class="block text-xl px-2 py-2 text-center">Almacenes</a>
+            <a href="/registrarAnimal" class="block text-xl px-2 py-2 text-center">Registrar animal</a>
+        </div>
+
+
+        <main class=" mt-10 p-1 container mx-auto flex flex-col justify-start items-center text-black sm:mt-[4rem]">
+            <h1 class="bg-azulOscuro w-fit text-white p-4 rounded-[1.2rem] m-7 md:text-2xl lg:text-5xl text-center">
+                Usuarios en el
+                sistema</h1>
+            <table class="tableUsuarios w-[80dvw] ">
+                <thead class="text-white">
+                    <tr>
+                        <th>Rol</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody class="font-bold text-center">
+                    <tr>
+                        <td>Administrador</td>
+                        <td>Administra cosas nashe</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <td class="bg-azulOscuro px-2 py-1 border-1 text-center">
+                        <a href="" class="inline">
+                            <div>
+                                <p class="text-white">Agregar, editar o eliminar rol</p>
+                                <svg class="inline" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="icon icon-tabler icons-tabler-outline icon-tabler-edit">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                    <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                    <path d="M16 5l3 3" />
+                                </svg>
+                            </div>
+                        </a>
+                    </td>
+                </tfoot>
+            </table>
+            <dialog id="dialogAgregarRol" class="modal mt-25 mx-auto w-10/11 sm:w-[30rem] flex-col items-center p-10 rounded-lg
+                 bg-azulOscuro text-white">
+                <form id="formRegistroRol" class="w-full formularioAgregarRol">
+                    <div class="flex flex-col mb-4">
+                        <label class="w-100 mb-2 text-lg " for="">Seleccione una opcion:</label>
+                        <div>
+                            <select name="accion" id="opcionesSelect"
+                                class="w-fit inline text-lg outline-0 border-white border-1 bg-azulOscuro rounded-sm text-white">
+                                <option value="Agregar">Agregar</option>
+                                <option value="Eliminar">Eliminar</option>
+                                <option value="Editar">Editar</option>
+                            </select>
+                            <p class=" inline text-lg">rol</p>
+                        </div>
+                    </div>
+                    <div class=" hidden flex-col mb-4" id="selectRol">
+                        <label class="w-100" for="">Seleccionar rol</label>
+                        <select name="id_rol" id="selectRolesExistentes"
+                            class="w-100 outline-0 text-lg rounded-sm p-1 text-azulOscuro bg-white">
+                            <option value="">Seleccione un rol</option>
+                            <% if (typeof roles !=='undefined' && roles.length> 0) { %>
+                                <% roles.forEach(function(rol) { %>
+                                    <option value="<%= rol.Id_Rol %>">
+                                        <%= rol.Nombre %>
+                                    </option>
+                                    <% }); %>
+                                        <% } %>
+                        </select>
+                    </div>
+                    <div class="flex flex-col mb-4" id="nombreRol">
+                        <label class="" for="">Nombre del rol</label>
+                        <input type="text" name="nombre_rol" id="inputNombreRol" class="text-black p-1 rounded">
+                    </div>
+                    <div class="flex flex-col mb-4 " id="descripcionRol">
+                        <label class="w-full" for="">Descripción</label>
+                        <input type="text" name="descripcion_rol" id="inputDescripcionRol"
+                            class="text-black p-1 rounded">
+                    </div>
+                    <div class="flex justify-between">
+                        <button id="cancel" type="button"
+                            class="bg-red-500 px-4 py-2 rounded text-white">Cancelar</button>
+                        <button id="confirmar" type="submit"
+                            class="bg-green-600 px-4 py-2 rounded text-white">Confirmar</button>
+                    </div>
+                </form>
+            </dialog>
+        </main>
+        <%- include('partials/footer') %>
+
+
+            <script>
+                const seleccionador = document.getElementById('opcionesSelect');
+                const dialogAgregarRol = document.getElementById('dialogAgregarRol');
+                const enlaceAgregarRol = document.querySelector('tfoot td a');
+                const btnConfirmar = document.getElementById('confirmar');
+                const selectRoles = document.getElementById('selectRoles');
+                const nombreRol = document.getElementById('nombreRol');
+                const descripcionRol = document.getElementById('descripcionRol');
+                const selectRolesExistentes = document.getElementById('selectRolesExistentes');
+                const inputNombreRol = document.getElementById('inputNombreRol');
+                const inputDescripcionRol = document.getElementById('inputDescripcionRol');
+                const formRegistroRol = document.getElementById('formRegistroRol');
+                const selectRol = document.getElementById('selectRol');
+
+
+                enlaceAgregarRol.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    dialogAgregarRol.showModal();
+                });
+
+                const cancelButton = document.getElementById('cancel');
+                cancelButton.addEventListener('click', () => {
+                    dialogAgregarRol.close();
+                    limpiarFormulario();
+                });
+
+
+                // Función para limpiar el formulario
+                function limpiarFormulario() {
+                    inputNombreRol.value = '';
+                    inputDescripcionRol.value = '';
+                    selectRolesExistentes.selectedIndex = 0;
+                    seleccionador.selectedIndex = 0;
+                    // Resetear la vista a "Agregar"
+                    descripcionRol.classList.remove('hidden');
+                    selectRoles.classList.add('hidden');
+                    nombreRol.classList.remove('hidden');
+                    btnConfirmar.textContent = 'Agregar';
+                }
+
+
+
+                seleccionador.addEventListener('change', () => {
+                    if (seleccionador.value === 'Eliminar') {
+                        descripcionRol.classList.add('hidden');
+                        selectRoles.classList.remove('hidden');
+                        selectRoles.classList.add('flex');
+                        nombreRol.classList.remove('hidden');
+                        nombreRol.classList.add('flex');
+                        selectRolesExistentes.classList.remove('hidden');
+                        selectRolesExistentes.classList.add('flex');
+                        btnConfirmar.textContent = 'Eliminar';
+                    } else if (seleccionador.value === 'Editar') {
+                        descripcionRol.classList.remove('hidden');
+                        inputNombreRol.classList.add('hidden');
+                        selectRolesExistentes.classList.remove('hidden');
+                        selectRolesExistentes.classList.add('flex');
+                        nombreRol.classList.add('flex');
+                        btnConfirmar.textContent = 'Editar';
+                    } else {
+                        descripcionRol.classList.remove('hidden');
+                        selectRoles.classList.add('hidden');
+                        selectRoles.classList.remove('flex');
+                        nombreRol.classList.remove('hidden');
+                        btnConfirmar.textContent = 'Agregar';
+                    }
+                });
+            </script>
+</body>
+
+</html>
